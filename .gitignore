@@ -1,0 +1,37 @@
+# Environment and Secrets
+.env
+.env.local
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+venv/
+env/
+.venv/
+.pytest_cache/
+.coverage
+coverage.xml
+
+# Node
+node_modules/
+dist/
+build/
+.npm/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# SQLite Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+logs/
+*.log
