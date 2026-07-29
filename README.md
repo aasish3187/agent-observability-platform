@@ -1,6 +1,6 @@
 # Agent Genome: Enterprise AI Observability Platform
 
-![Agent Genome Hero](https://via.placeholder.com/1200x400?text=Agent+Genome+-+Enterprise+Observability)
+![Agent Genome Hero](./screenshots/hero.png)
 
 **Agent Genome** is a production-grade observability platform and control plane engineered specifically for modern organizations deploying fleets of autonomous AI agents. 
 
