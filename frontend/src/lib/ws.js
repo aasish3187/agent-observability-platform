@@ -21,8 +21,8 @@ class WebSocketClient {
     this._notifyStatus("connecting");
 
     const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
-    // Connect directly to the backend
-    const wsUrl = `ws://localhost:8000/ws/${this.workspaceId}`;
+    const host = window.location.host;
+    const wsUrl = `${protocol}//${host}/ws/${this.workspaceId}`;
     
     try {
       this.ws = new WebSocket(wsUrl);

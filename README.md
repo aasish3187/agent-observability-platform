@@ -1,162 +1,279 @@
-# Agent Genome: Enterprise AI Observability Platform
+# Agent Genome - Enterprise AI Observability and Control Platform
 
-![Agent Genome Hero](./screenshots/hero.png)
+<p align="center">
+  <a href="./REPORT.md"><img src="https://img.shields.io/badge/Detailed_Report-Read_Now-FF6600?style=for-the-badge" alt="Detailed Report" /></a>
+  <a href="https://ten-teams-hide.loca.lt"><img src="https://img.shields.io/badge/Live_Demo-LocalTunnel-000?style=for-the-badge&logo=vercel" alt="Live Demo" /></a>
+  <a href="https://github.com/aasish3187/agent-observability-platform"><img src="https://img.shields.io/badge/Source_Code-GitHub-181717?style=for-the-badge" alt="Source Code" /></a>
+</p>
 
-**Agent Genome** is a production-grade observability platform and control plane engineered specifically for modern organizations deploying fleets of autonomous AI agents. 
+<p align="center">
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/React_18-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React" />
+  <img src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite" />
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/Neo4j-4581C3?style=flat-square&logo=neo4j&logoColor=white" alt="Neo4j" />
+  <img src="https://img.shields.io/badge/Qdrant-FF6B6B?style=flat-square&logo=qdrant&logoColor=white" alt="Qdrant" />
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
+  <img src="https://img.shields.io/badge/WebSocket-010101?style=flat-square&logo=socketdotio&logoColor=white" alt="WebSocket" />
+  <img src="https://img.shields.io/badge/SQLAlchemy-D71F00?style=flat-square&logo=sqlalchemy&logoColor=white" alt="SQLAlchemy" />
+  <img src="https://img.shields.io/badge/Sentence_Transformers-FFCA28?style=flat-square&logo=huggingface&logoColor=black" alt="Sentence Transformers" />
+</p>
 
-As enterprises transition from single LLM integrations (like basic chatbots) to complex, multi-agent workflows (utilizing frameworks like LangChain, AutoGen, CrewAI, and Hugging Face), traditional application monitoring tools fall short. Agent Genome fills this gap by providing unprecedented, real-time visibility into agent actions, security policies, and token costs.
-
----
-
-## 🎯 The Problem It Solves
-
-When an AI agent is given autonomy to use tools, query databases, or call external APIs, you need to know exactly what it is doing. 
-- **Cost Blowouts**: A rogue agent stuck in a loop can consume thousands of dollars in LLM API credits in minutes.
-- **Security Risks**: An agent might attempt to access a production database or send PII to an unauthorized external API.
-- **Debugging Nightmares**: When a multi-agent workflow fails, finding exactly which agent failed and why is incredibly difficult without specialized tracing.
-
-**Agent Genome solves this by acting as a central nervous system for your AI fleet.**
-
----
-
-## 🚀 Core Features & Deep Dive
-
-### 1. Real-Time Telemetry & Activity Feed
-Agent Genome doesn't just log data; it streams it. The platform uses WebSockets to push agent invocations, tool usage, and LLM completions directly to your screen with sub-second latency. You can watch your agents "think" and act in real-time on the global dashboard.
-
-### 2. Dynamic Cost Analytics (The Ledger)
-Different models cost different amounts. Agent Genome's Backend Cost Engine automatically intercepts the `model_name` and token counts from your agents, cross-references them against active pricing tiers (e.g., GPT-4 vs Claude 3.5 Sonnet vs Llama 3), and aggregates the exact dollar amount spent. You can view costs per agent, per model, or across the entire fleet over custom timeframes.
-
-### 3. Active Security & Policy Enforcement
-Agent Genome is not just passive monitoring; it is an active control plane. You can define custom security policies via the UI:
-*   *Example 1: "Block any agent from calling the `delete_user` tool."*
-*   *Example 2: "Audit (Log) any external API calls made to `api.thirdparty.com`."*
-
-The backend's Policy Engine evaluates every incoming agent action against these rules in real-time. If an action violates a `Block` policy, the backend will halt the action and flag a critical security violation.
-
-### 4. Cross-Framework Support
-Whether your team is building agents in Python using LangChain, defining conversational agents in AutoGen, or deploying custom open-source models via Hugging Face, Agent Genome provides a unified SDK to track them all in one pane of glass.
+<p align="center">
+  <img src="https://img.shields.io/github/license/aasish3187/agent-observability-platform?style=flat-square&color=blue" alt="License" />
+  <img src="https://img.shields.io/github/stars/aasish3187/agent-observability-platform?style=flat-square&color=yellow" alt="Stars" />
+  <img src="https://img.shields.io/github/forks/aasish3187/agent-observability-platform?style=flat-square&color=green" alt="Forks" />
+  <img src="https://img.shields.io/github/issues/aasish3187/agent-observability-platform?style=flat-square&color=red" alt="Issues" />
+  <img src="https://img.shields.io/github/last-commit/aasish3187/agent-observability-platform?style=flat-square&color=purple" alt="Last Commit" />
+  <img src="https://img.shields.io/github/repo-size/aasish3187/agent-observability-platform?style=flat-square&color=orange" alt="Repo Size" />
+</p>
 
 ---
 
-## 🖥️ UI Walkthrough: Detailed Screen Explanations
+**Agent Genome** is a production-grade observability platform and control plane engineered specifically for modern organizations deploying fleets of autonomous AI agents. It provides unprecedented, real-time visibility into agent actions, security policies, and token costs across diverse LLM frameworks like LangChain, CrewAI, AutoGen, and Hugging Face.
 
-The user interface was meticulously designed using a "Liquid Glass" aesthetic, featuring floating components, deep dark modes, and crisp typography to feel like a premium command center.
+> Built by **Aasish** | Vignan University  
+> **[Live Demo](https://ten-teams-hide.loca.lt)** | **[Report Bug](https://github.com/aasish3187/agent-observability-platform/issues)** | **[Request Feature](https://github.com/aasish3187/agent-observability-platform/issues/new)**
 
-### 1. The Global Dashboard (The Command Center)
+---
+
+## About Agent Genome
+
+As enterprises transition from single LLM integrations (like basic chatbots) to complex, multi-agent workflows, traditional application monitoring tools fall short. **Agent Genome** fills this gap by acting as a **central nervous system** for your AI fleet — providing real-time telemetry, cost tracking, security policy enforcement, and live latency metrics all in one pane of glass.
+
+---
+
+## The Problem Statement
+
+When an AI agent is given autonomy to use tools, query databases, or call external APIs, you need to know exactly what it is doing:
+
+1. **Cost Blowouts**: A rogue agent stuck in a loop can consume thousands of dollars in LLM API credits in minutes.
+2. **Security Risks**: An agent might attempt to access a production database or send PII to an unauthorized external API.
+3. **Debugging Nightmares**: When a multi-agent workflow fails, finding exactly which agent failed and why is incredibly difficult without specialized tracing.
+4. **Compliance Gaps**: Enterprises need an auditable trail of every autonomous action taken by an AI agent for regulatory compliance.
+5. **Framework Fragmentation**: Teams using different agent frameworks (LangChain, CrewAI, AutoGen) have no unified monitoring solution.
+
+---
+
+## How Agent Genome Solves Them
+
+- **Real-Time Telemetry Stream**: Uses WebSockets to push agent invocations, tool usage, and LLM completions to your screen with sub-second latency. Watch your agents "think" in real-time.
+- **Dynamic Cost Analytics**: Automatically intercepts `model_name` and token counts, cross-references them against active pricing tiers (GPT-4, Claude 3.5, Llama 3), and aggregates exact dollar amounts spent.
+- **Active Security & Policy Enforcement**: Define custom security policies via the UI — block dangerous tool calls, audit external API access, or halt actions that violate compliance rules in real-time.
+- **Cross-Framework Support**: A unified SDK tracks agents built in LangChain, AutoGen, CrewAI, or Hugging Face — all in one dashboard.
+- **Graph-Based Agent Relationships**: Uses Neo4j to map and visualize agent-to-agent communication patterns and dependency chains.
+- **Semantic Search**: Powered by Qdrant and Sentence Transformers for intelligent log search and pattern detection across agent traces.
+
+---
+
+## Screenshots
+
+### The Global Dashboard (Command Center)
 ![Dashboard Screenshot](./screenshots/dashboard.png)
-*   **KPI Metrics**: Instantly view the health of your fleet—Total Active Agents, 24-hour Total Cost, Average Latency, and Success Rates.
-*   **Live Activity Timeline**: A scrolling, real-time feed of what your agents are doing right now.
-*   **Cost & Usage Charts**: Visual representations of token spend and latency trends over time.
+- **KPI Metrics**: Total Active Agents, 24-hour Total Cost, Average Latency, and Success Rates
+- **Live Activity Timeline**: Real-time scrolling feed of agent actions
+- **Cost & Usage Charts**: Token spend and latency trends over time
 
-### 2. Agent Catalog (The Fleet)
+### Agent Catalog (The Fleet)
 ![Agent Catalog Screenshot](./screenshots/catalog.png)
-*   **Fleet Overview**: A beautiful grid view of every registered agent in your workspace.
-*   **Status Badges**: Instantly see if an agent is `Healthy`, `Degraded`, or `Failed`.
-*   **Technical Details**: Identifies the specific framework (e.g., LangGraph) and the underlying models (e.g., `claude-3.5-sonnet`) powering each agent.
+- **Fleet Overview**: Grid view of every registered agent in your workspace
+- **Status Badges**: Instant visibility into `Healthy`, `Degraded`, or `Failed` states
+- **Technical Details**: Framework (LangGraph) and model (claude-3.5-sonnet) identification
 
-### 3. Agent Details & Live Console (The Microscope)
+### Agent Details & Live Console (The Microscope)
 ![Agent Details Screenshot](./screenshots/agent-details.png)
-*   **Suspend/Activate Switch**: A functional kill-switch. If an agent goes rogue, you can instantly suspend it.
-*   **Live Console**: A terminal-like interface that streams the raw JSON payloads and execution logs of the specific agent, allowing engineers to debug the LLM's exact thought process.
-*   **Agent-Specific Metrics**: Success rates, historical latency, and tool usage graphs isolated for a single agent.
+- **Suspend/Activate Switch**: Functional kill-switch for rogue agents
+- **Live Console**: Terminal-like interface streaming raw JSON payloads and execution logs
+- **Agent-Specific Metrics**: Isolated success rates, latency history, and tool usage
 
-### 4. Cost Analytics 
+### Cost Analytics (The Ledger)
 ![Cost Analytics Screenshot](./screenshots/cost-analytics.png)
-*   **Model Breakdown**: See exactly which foundation models are consuming your budget.
-*   **Historical Trends**: Analyze cost trends over 7, 30, or 90 days to forecast your monthly infrastructure spend.
+- **Model Breakdown**: Exact budget consumption per foundation model
+- **Historical Trends**: Cost analysis over 7, 30, or 90-day windows for forecasting
 
-### 5. Security & Policies (The Guardrails)
+### Security & Policies (The Guardrails)
 ![Security Policies Screenshot](./screenshots/security.png)
-*   **Policy Manager**: Create, edit, and enforce rules across your fleet.
-*   **Enforcement Actions**: Configure whether a policy violation should `Audit` (log it) or `Block` (halt execution).
-*   **Violation Logs**: A detailed audit trail of every unauthorized action attempted by an agent.
+- **Policy Manager**: Create, edit, and enforce rules across your fleet
+- **Enforcement Actions**: `Audit` (log it) or `Block` (halt execution) modes
+- **Violation Logs**: Detailed audit trail of every unauthorized action
 
 ---
 
-## 🏗️ System Architecture & Data Flow
+## System Architecture & Data Flow
 
-Agent Genome is built using a modern, highly scalable architecture.
+Agent Genome is built using a modern, highly scalable microservices architecture:
 
-1. **Ingestion (SDK)**: An agent performs an action. The Agent Genome SDK intercepts this action and sends an asynchronous, lightweight telemetry payload to the `POST /api/v1/events` endpoint.
-2. **Policy Evaluation (FastAPI)**: The FastAPI backend intercepts the payload. The `policy_engine.py` evaluates the action against the active security rules in memory.
-3. **Cost Calculation**: The `cost_engine.py` calculates the exact transaction cost based on token usage and model pricing.
-4. **Database Storage (PostgreSQL)**: The event, its calculated cost, and any policy violations are committed asynchronously to the PostgreSQL database using SQLAlchemy.
-5. **WebSocket Broadcast**: The backend immediately pushes the new event through an active WebSocket connection.
-6. **UI Render (React)**: The Vite/React frontend receives the event, smoothly animating it into the Live Timeline and updating KPI counters instantly without a page refresh.
+```
+┌─────────────┐    ┌──────────────────┐    ┌───────────────┐
+│  AI Agents  │───▶│  FastAPI Backend  │───▶│  PostgreSQL   │
+│  (SDK)      │    │  (Policy Engine)  │    │  (Events DB)  │
+└─────────────┘    │  (Cost Engine)    │    └───────────────┘
+                   │  (WebSocket Hub)  │    ┌───────────────┐
+                   │                   │───▶│    Neo4j       │
+                   └──────┬───────────┘    │  (Graph DB)   │
+                          │                └───────────────┘
+                          │                ┌───────────────┐
+                          │───────────────▶│    Qdrant      │
+                          │                │  (Vector DB)  │
+                   ┌──────▼───────────┐    └───────────────┘
+                   │  React Frontend  │
+                   │  (Vite + Nginx)  │
+                   └──────────────────┘
+```
+
+1. **Ingestion (SDK)**: Agent performs an action → SDK sends async telemetry to `POST /api/v1/events`
+2. **Policy Evaluation**: `policy_engine.py` evaluates action against active security rules in memory
+3. **Cost Calculation**: `cost_engine.py` calculates exact cost based on token usage and model pricing
+4. **Multi-DB Storage**: Events → PostgreSQL, Agent Graphs → Neo4j, Embeddings → Qdrant
+5. **WebSocket Broadcast**: Backend pushes events through active WebSocket connections
+6. **UI Render**: React frontend animates events into the Live Timeline and updates KPIs instantly
 
 ---
 
-## 🛠️ Step-by-Step Installation Guide
+## Tech Stack
 
-Follow these exact steps to get Agent Genome running on your local machine.
+| Layer | Technology | Purpose |
+|-------|-----------|---------|
+| **Frontend** | React 18, Vite, Recharts | Interactive dashboard with real-time charts |
+| **Backend** | FastAPI, Uvicorn, SQLAlchemy | High-performance async API server |
+| **Primary DB** | PostgreSQL 15 | Relational storage for events, agents, policies |
+| **Graph DB** | Neo4j 5 Community | Agent relationship mapping and dependency chains |
+| **Vector DB** | Qdrant | Semantic search over agent traces and logs |
+| **ML/NLP** | Sentence Transformers | Embedding generation for intelligent log search |
+| **Auth** | JWT (python-jose), bcrypt | Secure token-based authentication |
+| **Infra** | Docker Compose, Nginx | Containerized microservices deployment |
+| **Real-Time** | WebSockets (Socket.IO) | Live telemetry streaming |
+
+---
+
+## Quick Start (Docker)
+
+The fastest way to get Agent Genome running:
 
 ### Prerequisites
-- Node.js (v18 or higher)
-- Python (v3.10 or higher)
-- PostgreSQL (Installed locally or via Docker)
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed and running
+
+### One-Command Deploy
+
+```bash
+# Clone the repository
+git clone https://github.com/aasish3187/agent-observability-platform.git
+cd agent-observability-platform
+
+# Start all services (PostgreSQL, Neo4j, Qdrant, Backend, Frontend)
+docker compose up -d --build
+```
+
+The platform will be available at **http://localhost:3000**
+
+---
+
+## Manual Setup (Development)
+
+### Prerequisites
+- Node.js (v22 or higher)
+- Python (v3.11 or higher)
+- PostgreSQL, Neo4j, Qdrant (or use Docker for databases)
 
 ### Step 1: Database Setup
-1. Open your PostgreSQL terminal (or pgAdmin) and create a new database:
-   ```sql
-   CREATE DATABASE agent_genome;
-   ```
-2. In the root of the project, create a `.env` file based on the example provided:
-   ```env
-   DATABASE_URL=postgresql+asyncpg://<YOUR_POSTGRES_USER>:<YOUR_PASSWORD>@localhost:5432/agent_genome
-   SECRET_KEY=your-super-secret-key
-   ALGORITHM=HS256
-   ```
+
+```sql
+CREATE DATABASE agent_genome;
+```
+
+Create a `.env` file in the project root:
+
+```env
+DATABASE_URL=postgresql+asyncpg://<USER>:<PASSWORD>@localhost:5432/agent_genome
+SECRET_KEY=your-super-secret-key
+ALGORITHM=HS256
+NEO4J_URI=bolt://localhost:7687
+NEO4J_USER=neo4j
+NEO4J_PASSWORD=your-neo4j-password
+QDRANT_HOST=localhost
+QDRANT_PORT=6333
+```
 
 ### Step 2: Backend Setup
-Open a terminal in the project root directory.
 
-1. **Create a virtual environment:**
-   ```bash
-   python -m venv venv
-   ```
-2. **Activate the virtual environment:**
-   * On Windows: `venv\Scripts\activate`
-   * On macOS/Linux: `source venv/bin/activate`
-3. **Install dependencies:**
-   ```bash
-   pip install -r backend/requirements.txt
-   ```
-4. **Seed the database (Run migrations & add mock data):**
-   ```bash
-   python -m backend.seed.seed_data
-   ```
-5. **Start the FastAPI server:**
-   ```bash
-   python -m uvicorn backend.main:app --reload
-   ```
-   *The backend is now running on http://localhost:8000*
+```bash
+# Create and activate virtual environment
+python -m venv venv
+venv\Scripts\activate        # Windows
+# source venv/bin/activate   # macOS/Linux
+
+# Install dependencies
+pip install -r backend/requirements.txt
+
+# Seed the database
+python -m backend.seed.seed_data
+
+# Start the FastAPI server
+python -m uvicorn backend.main:app --reload
+```
 
 ### Step 3: Frontend Setup
-Open a **new** terminal window and navigate to the frontend directory.
 
-1. **Navigate to the frontend folder:**
-   ```bash
-   cd frontend
-   ```
-2. **Install Node dependencies:**
-   ```bash
-   npm install
-   ```
-3. **Start the development server:**
-   ```bash
-   npm run dev
-   ```
-   *The UI is now running. Check the terminal for the exact localhost port (usually http://localhost:5173).*
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-### Step 4: Run the Live Traffic Simulator
-To truly experience the real-time capabilities of the dashboard, you can simulate a fleet of active agents. 
+### Step 4: Run Live Traffic Simulator
 
-Open a **third** terminal window, ensure your Python virtual environment is activated, and run:
 ```bash
 python backend/seed/simulate_traffic.py
 ```
-*Navigate to your frontend UI and watch the dashboard light up with live agent activity!*
+
+Navigate to **http://localhost:5173** and watch the dashboard light up with live agent activity.
 
 ---
-*Agent Genome — Securing and observing the autonomous workforce of the future.*
+
+## Project Structure
+
+```
+agent-observability-platform/
+├── backend/
+│   ├── api/              # FastAPI route handlers
+│   ├── core/             # Security, config, exceptions
+│   ├── integrations/     # Neo4j, Qdrant clients
+│   ├── models/           # SQLAlchemy ORM models
+│   ├── schemas/          # Pydantic validation schemas
+│   ├── services/         # Business logic (cost, alerts, policies)
+│   ├── seed/             # Database seeding & traffic simulation
+│   └── main.py           # Application entry point
+├── frontend/
+│   ├── src/
+│   │   ├── components/   # React UI components
+│   │   ├── pages/        # Dashboard, Catalog, Analytics pages
+│   │   ├── lib/          # API client, WebSocket, utilities
+│   │   └── App.jsx       # Root application component
+│   └── Dockerfile        # Multi-stage build (Node → Nginx)
+├── docker-compose.yml    # Full-stack orchestration
+└── README.md
+```
+
+---
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+---
+
+## License
+
+Distributed under the MIT License. See `LICENSE` for more information.
+
+---
+
+<p align="center">
+  <b>Agent Genome</b> — Securing and observing the autonomous workforce of the future.
+</p>

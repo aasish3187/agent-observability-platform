@@ -1,0 +1,49 @@
+name: Deploy
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Deploy to Production
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          key: ${{ secrets.SSH_KEY }}
+          script: |
+            # Set the default path or update it based on where you clone the repo on the VM
+            PROJECT_DIR="~/agent-observability-platform"
+            
+            if [ ! -d "$PROJECT_DIR" ]; then
+              echo "Error: Directory $PROJECT_DIR does not exist on the VM."
+              echo "Please clone the repository first: git clone https://github.com/aasish3187/agent-observability-platform.git $PROJECT_DIR"
+              exit 1
+            fi
+
+            cd $PROJECT_DIR
+            
+            # Pull latest changes from main
+            git fetch --all
+            git checkout main
+            git pull origin main
+            
+            # Ensure .env exists, or copy from .env.example if missing
+            if [ ! -f .env ]; then
+              echo "Creating .env from .env.example..."
+              cp .env.example .env
+            fi
+            
+            # Build and deploy with Docker Compose
+            docker compose build
+            docker compose up -d
+            
+            # Prune dangling images to save space
+            docker image prune -f
